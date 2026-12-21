@@ -17,6 +17,7 @@
 #define BLOCK_SIZE 1000
 
 int write_all_2D ( MPI_Comm comm, int root );
+int datasieving_test ( MPI_Comm comm, int root );
 
 #ifdef GLOBAL
 int write_all_test ( MPI_Comm comm, int root )
@@ -428,8 +429,10 @@ int main ( int argc, char * argv[] )
     /* Another test case based on a user report */
     total += write_all_2D ( comm, root);
 
-/*******************************************************************************/	
-/*******************************************************************************/	
+    total += datasieving_test ( comm, root );
+
+/*******************************************************************************/
+/*******************************************************************************/
 /*******************************************************************************/	
     if ( rank == root ) {
 	printf("Checking for MPI_File_write_at_all:\n");
