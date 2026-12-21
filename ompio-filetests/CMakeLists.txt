@@ -35,6 +35,7 @@ if(BUILD_COMBINED)
         info.c
         utils.c
         atomicity.c
+        datasieving.c
         common.c
     )
     target_compile_definitions(filetest PRIVATE GLOBAL)
@@ -71,7 +72,7 @@ else()
     target_link_libraries(fileview PRIVATE MPI::MPI_C)
     target_include_directories(fileview PRIVATE ${MPI_C_INCLUDE_DIRS})
 
-    add_executable(write_all write_all.c write_all_2D.c ${COMMON_SOURCES})
+    add_executable(write_all write_all.c write_all_2D.c datasieving.c ${COMMON_SOURCES})
     target_link_libraries(write_all PRIVATE MPI::MPI_C)
     target_include_directories(write_all PRIVATE ${MPI_C_INCLUDE_DIRS})
 
@@ -107,4 +108,5 @@ else()
     add_executable(mt_write mt_write.c ${COMMON_SOURCES})
     target_link_libraries(mt_write PRIVATE MPI::MPI_C)
     target_include_directories(mt_write PRIVATE ${MPI_C_INCLUDE_DIRS})
+
 endif()
